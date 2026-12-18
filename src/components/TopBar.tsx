@@ -1,11 +1,12 @@
 import { useBoardStore } from '../store/useBoardStore';
-import { exportCanvasPng } from '../utils/export';
+import { exportCanvasPng, exportBoardZip } from '../utils/export';
 import {
   NoteIcon,
   ChecklistIcon,
   ImageIcon,
   PdfIcon,
   ExportIcon,
+  ArchiveIcon,
   PaletteIcon,
   CursorIcon,
   PenIcon,
@@ -139,6 +140,9 @@ export default function TopBar() {
 
       <button className="tb-btn" onClick={exportCanvasPng} title="Экспорт PNG">
         <ExportIcon className="w-4 h-4" />
+      </button>
+      <button className="tb-btn" onClick={exportBoardZip} title="Экспорт ZIP">
+        <ArchiveIcon className="w-4 h-4" />
       </button>
       <button
         className="tb-btn"

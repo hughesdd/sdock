@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useBoardStore } from '../store/useBoardStore';
-import { exportCanvasPng } from '../utils/export';
+import { exportCanvasPng, exportBoardZip } from '../utils/export';
 
 interface Action {
   id: string;
@@ -57,10 +57,17 @@ export default function CommandPalette() {
         run: () => addNode('checklist'),
       },
       {
-        id: 'export',
+        id: 'export-png',
         label: 'Экспортировать PNG',
         run: () => {
           exportCanvasPng();
+        },
+      },
+      {
+        id: 'export-zip',
+        label: 'Экспортировать ZIP (заметки и файлы)',
+        run: () => {
+          exportBoardZip();
         },
       },
       ...boards.map((b) => ({

@@ -86,3 +86,10 @@ export const UndoIcon = ({ className }: Props) => (
     <path d="M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2" />
   </svg>
 );
+export const ArchiveIcon = ({ className }: Props) => (
+  <svg {...base} className={className}>
+    <rect x="3" y="4" width="18" height="4" rx="1" />
+    <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
+    <path d="M10 12h4" />
+  </svg>
+);
