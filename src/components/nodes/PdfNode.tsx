@@ -26,6 +26,7 @@ function PdfNodeInner({ id, data, selected }: NodeProps) {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const docRef = useRef<any>(null);
+  const loadingTaskRef = useRef<any>(null);
   const renderTaskRef = useRef<any>(null);
 
   const [pageCount, setPageCount] = useState(0);
@@ -39,6 +40,7 @@ function PdfNodeInner({ id, data, selected }: NodeProps) {
     async function loadPdf() {
       if (!d.dataUrl) {
         docRef.current = null;
+        loadingTaskRef.current = null;
         setPageCount(0);
         setPageNum(1);
         setError(null);
@@ -51,10 +53,12 @@ function PdfNodeInner({ id, data, selected }: NodeProps) {
       try {
         const bytes = dataUrlToUint8Array(d.dataUrl);
         const loadingTask = pdfjsLib.getDocument({ data: bytes });
+        loadingTaskRef.current = loadingTask;
+
         const pdf = await loadingTask.promise;
 
         if (cancelled) {
-          pdf.destroy();
+          loadingTask.destroy();
           return;
         }
 
@@ -75,10 +79,13 @@ function PdfNodeInner({ id, data, selected }: NodeProps) {
 
     return () => {
       cancelled = true;
-      if (docRef.current) {
-        docRef.current.destroy();
-        docRef.current = null;
+      if (loadingTaskRef.current) {
+        try {
+          loadingTaskRef.current.destroy();
+        } catch {}
+        loadingTaskRef.current = null;
       }
+      docRef.current = null;
     };
   }, [d.dataUrl]);
 
