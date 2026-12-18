@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0E0F12;
+  --surface: #17181C;
+  --surface-2: #1C1D22;
+  --border: #2A2C33;
+  --text: #E8E9EC;
+  --text-secondary: #9A9DA6;
+  --text-tertiary: #6B6E78;
+  --accent: #0A84FF;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI",
+    system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.tb-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.react-flow__controls-button {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+.react-flow__controls-button:hover {
+  background: var(--surface-2) !important;
+}
+.react-flow__minimap {
+  background: var(--surface) !important;
+}
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__edge-path {
+  stroke: #3A3D45;
+  stroke-width: 1.5;
+}
+.react-flow__handle {
+  border: none;
+  background: var(--border);
+  width: 8px;
+  height: 8px;
+}
+.react-flow__handle:hover {
+  background: var(--accent);
+}
