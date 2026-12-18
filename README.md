@@ -1,5 +1,6 @@
 # SDock
-[Интерфейс SDock](docs/screenshot.png)
+<img width="1919" height="1025" alt="screenshot" src="https://github.com/user-attachments/assets/480766ef-1701-41ae-9883-b0d02cd3146d" />
+
 Расширенные заметки с возможностью рисовать на рабочем пространстве, прикреплять файлы и тд и тп.
 
 ## Стек
